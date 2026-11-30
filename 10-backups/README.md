@@ -215,6 +215,9 @@ First, enable the admin API in Prometheus -- check out the
 `/etc/default/prometheus` file accordingly; you did something similar in
 [lab 6 task 4](https://github.com/romankuchin/ica0002-2026/tree/main/06-prometheus#task-4-adjust-prometheus-service).
 
+Since your Prometheus instance is public, anyone can use the same API not only to pull snapshots but also to delete your stored Prometheus metrics! Make sure that the exposed admin API is only accessible from localhost.
+
+
 Ensure that user `backup` can create Prometheus snapshots; run this command manually on your
 Prometheus host:
 
@@ -251,8 +254,6 @@ You may see errors like these when downloading the Prometheus backup for restore
 This is happening because user `backup` does not have permissions to change the file ownership
 to `prometheus:prometheus` as the original snapshot. As a workaround, add `--no-restore-ownership`
 parameter to `duplicity restore` command.
-
-Make sure that the exposed admin interface is only accessible from localhost. Since your Prometheus instance is public, anyone can use the same API not only to pull snapshots but also to delete your stored Prometheus metrics!
 
 To restore the snapshot,
  - stop Prometheus
