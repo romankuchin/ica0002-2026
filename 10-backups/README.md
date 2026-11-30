@@ -252,6 +252,8 @@ This is happening because user `backup` does not have permissions to change the 
 to `prometheus:prometheus` as the original snapshot. As a workaround, add `--no-restore-ownership`
 parameter to `duplicity restore` command.
 
+Make sure that the exposed admin interface is only accessible from localhost. Since your Prometheus instance is public, anyone can use the same API not only to pull snapshots but also to delete your stored Prometheus metrics!
+
 To restore the snapshot,
  - stop Prometheus
  - delete everything from `/var/lib/prometheus/metrics2/` directory (but keep the directory itself)
