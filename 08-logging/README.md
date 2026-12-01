@@ -51,6 +51,17 @@ Don't forget to add the new JSON file to your Ansible repo.
 
 Don't forget to add Loki to provisioned datasources in Grafana.
 
+Since your Grafana is public and allows anonymous access, and Loki has no authentication, anyone can
+now use the Grafana datasource proxy (`/grafana/api/datasources/proxy/uid/<datasource uid>/<path>`) to send GET requests to any Loki endpoint. 
+This allows anonymous users not only to run queries but also to flush or shut down your Loki! 
+
+Dashboards query Prometheus and Loki through `/grafana/api/ds/query` and do not need this
+proxy, so one option would be to block it in your Nginx config:
+
+    location ~* ^/grafana/api/datasources/proxy {
+        return 403;
+    }
+
 ## Task 4: Add Alloy and Loki monitoring to main Grafana dashboard
 
 Make sure that you gather metrics from Alloy and Loki:
