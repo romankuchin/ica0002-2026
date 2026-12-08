@@ -93,7 +93,11 @@ Week 16: Final lab defences
 
 ## Final lab defence times
 
-TODO
+12.01.2027 16:00 Discord
+
+15.01.2027 16:00 Discord
+
+19.01.2027 16:00 Discord
 
 You can choose any 2 times to present your final lab in addition to week 16, 3 attempts in total.
 
